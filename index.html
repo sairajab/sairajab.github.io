@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saira Jabeen — ML Researcher & PhD Candidate</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fafaf8;
+    --fg: #1a1a18;
+    --muted: #8a8a82;
+    --accent: #2d2d2a;
+    --border: #e4e4de;
+    --card-bg: #ffffff;
+    --card-hover: #f5f5f0;
+    --tag-bg: #ededea;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --mono: 'DM Mono', 'Courier New', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--mono);
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250, 250, 248, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  nav.scrolled { border-bottom-color: var(--border); }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--fg);
+  }
+
+  .nav-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.25s ease;
+  }
+
+  .nav-left:hover .nav-avatar {
+    border-color: var(--muted);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links { display: flex; gap: 32px; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--fg);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--fg); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* --- HERO --- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 120px 48px 80px;
+    max-width: 1100px;
+    gap: 64px;
+  }
+
+  .hero-content {
+    flex: 1;
+  }
+
+  .hero-photo {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+    border: 3px solid var(--border);
+    flex-shrink: 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  .hero-greeting {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 6.5vw, 82px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .hero-indicator .line {
+    width: 32px;
+    height: 1px;
+    background: var(--muted);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* --- SECTIONS --- */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 64px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* --- ABOUT --- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    max-width: 1000px;
+  }
+
+  .about-text h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .about-details { padding-top: 8px; }
+
+  .detail-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .detail-item:first-child { border-top: 1px solid var(--border); }
+
+  .detail-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .detail-value {
+    font-size: 13px;
+    text-align: right;
+  }
+
+  /* --- EXPERIENCE TIMELINE --- */
+  .experience-list {
+    max-width: 800px;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-date {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    padding-top: 4px;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .exp-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* --- PROJECTS --- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 40px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    display: block;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--fg);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-number {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    background: var(--tag-bg);
+    color: var(--muted);
+    transition: all 0.25s ease;
+  }
+
+  .project-card:hover .tag {
+    background: var(--border);
+    color: var(--fg);
+  }
+
+  /* --- PUBLICATIONS --- */
+  .pub-list { max-width: 800px; }
+
+  .pub-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pub-item:first-child { border-top: 1px solid var(--border); }
+
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+
+  .pub-venue {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .pub-venue em {
+    font-style: italic;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    padding: 80px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .footer-left h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .footer-left p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .footer-left a {
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: border-color 0.25s ease;
+  }
+
+  .footer-left a:hover { border-color: var(--fg); }
+
+  .footer-links { display: flex; gap: 24px; }
+
+  .footer-links a {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.25s ease;
+  }
+
+  .footer-links a:hover { color: var(--fg); }
+
+  /* --- ANIMATIONS --- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Fallback: if JS doesn't load, show everything */
+  noscript ~ * .reveal,
+  .no-js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 20px; }
+    .hero { padding: 100px 24px 60px; flex-direction: column; gap: 40px; }
+    .hero-photo { width: 200px; height: 200px; order: -1; }
+    .hero h1 { letter-spacing: -1px; }
+    section { padding: 64px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    footer { padding: 48px 24px; flex-direction: column; gap: 32px; align-items: flex-start; }
+    .hero-indicator { left: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-left">
+    <img src="photo.png" alt="Saira Jabeen" class="nav-avatar">
+    <span class="nav-logo">sj.</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" style="position: relative;">
+  <div class="hero-content">
+    <p class="hero-greeting">Hello, I'm</p>
+    <h1>Saira Jabeen,<br><em>ML researcher</em></h1>
+    <p class="hero-desc">
+      PhD candidate in Computer Science at Colorado State University. I build deep learning models for genomics, bioinformatics, and computer vision — turning complex biological and sensor data into actionable predictions.
+    </p>
+  </div>
+  <img src="photo.png" alt="Saira Jabeen" class="hero-photo">
+  <div class="hero-indicator">
+    <div class="line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label reveal">About</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2>Research at the intersection of<br>ML &amp; biology</h2>
+      <p>
+        I develop transformer-based models to uncover patterns in microbiome data, improve genomic interpretability through attention mechanisms, and build production-ready computer vision systems. My work spans from fundamental research to real-world deployment.
+      </p>
+      <p>
+        I've published in venues like NAR Genomics and Bioinformatics and Genome Biology, mentored hundreds of students, and delivered ML solutions for enterprise clients in both academia and industry.
+      </p>
+    </div>
+    <div class="about-details reveal">
+      <div class="detail-item">
+        <span class="detail-label">Education</span>
+        <span class="detail-value">PhD, Computer Science<br>Colorado State University</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Focus</span>
+        <span class="detail-value">Deep Learning, Genomics,<br>Computer Vision</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Languages</span>
+        <span class="detail-value">Python, C++, C#, Java, R, SQL</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Frameworks</span>
+        <span class="detail-value">PyTorch, TensorFlow,<br>Scikit-learn, OpenCV</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Infrastructure</span>
+        <span class="detail-value">Azure, Spark, CUDA,<br>Multi-GPU (DDP)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label reveal">Experience</div>
+  <div class="experience-list">
+    <div class="exp-item reveal">
+      <div class="exp-date">Jul 2025 – Aug 2025</div>
+      <div>
+        <div class="exp-role">AI Fellow</div>
+        <div class="exp-company">Handshake AI</div>
+        <div class="exp-desc">Evaluated LLM outputs for reasoning accuracy and robustness. Collaborated on improving evaluation methodologies and collective research quality.</div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Jan 2021 – Present</div>
+      <div>
+        <div class="exp-role">Graduate Research &amp; Teaching Assistant</div>
+        <div class="exp-company">Colorado State University</div>
+        <div class="exp-desc">Built transformer models on human microbiome data achieving 13% accuracy gains over baselines. Trained time-series transformers for heavy-vehicle sensor imputation with 2–3x lower error than LSTMs. Mentored 30–240 students per semester across 7+ courses.</div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">May 2022 – Aug 2022</div>
+      <div>
+        <div class="exp-role">Machine Learning Intern</div>
+        <div class="exp-company">GT Molecular</div>
+        <div class="exp-desc">Developed a CNN-based sequence alignment algorithm improving viral genome analysis accuracy, enabling reliable primer design for SARS-CoV-2 PCR testing.</div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Aug 2016 – Dec 2020</div>
+      <div>
+        <div class="exp-role">ML Researcher</div>
+        <div class="exp-company">Al-Khwarizmi Institute of Computer Sciences</div>
+        <div class="exp-desc">Architected real-time computer vision pipelines for 5+ enterprise clients. Owned the full ML lifecycle from dataset curation to production monitoring, resulting in 6+ publications and 5+ deployments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label reveal">Research Projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-number">01</div>
+      <h3 class="project-name">Self-Attention for Genomic Feature Interactions</h3>
+      <p class="project-desc">Developed entropy-based attention regularization that improved precision 10% in identifying key genomic regulatory features. Extended the SATORI framework for interpretable genomic analysis.</p>
+      <div class="project-tags">
+        <span class="tag">PyTorch</span>
+        <span class="tag">Transformers</span>
+        <span class="tag">Genomics</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">02</div>
+      <h3 class="project-name">Microbiome Composition Patterns</h3>
+      <p class="project-desc">Building a BERT-style model to learn compositional and phylogenetic patterns in microbiome data, predicting phenotypes such as post-mortem interval from human cadaver samples.</p>
+      <div class="project-tags">
+        <span class="tag">PyTorch</span>
+        <span class="tag">BERT</span>
+        <span class="tag">Bioinformatics</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">03</div>
+      <h3 class="project-name">Deep Provenance Filtering for Media Forensics</h3>
+      <p class="project-desc">Developed a multimodal system for universal forgery detection and provenance filtering using CNNs and image retrieval techniques. Published in Multimedia Tools and Applications.</p>
+      <div class="project-tags">
+        <span class="tag">TensorFlow</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">CNNs</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">04</div>
+      <h3 class="project-name">Real-Time Video Surveillance Captioning</h3>
+      <p class="project-desc">Built a surveillance system that generates natural-language descriptions of live video events, integrating CNN feature extraction with sequence-to-sequence models for automated monitoring.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Django</span>
+        <span class="tag">Seq2Seq</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="publications">
+  <div class="section-label reveal">Selected Publications</div>
+  <div class="pub-list">
+    <div class="pub-item reveal">
+      <div class="pub-title">A Comprehensive Evaluation of Self Attention for Detecting Feature Interactions</div>
+      <div class="pub-venue"><strong>Jabeen, S.</strong> &amp; Ben-Hur, A. — <em>NAR Genomics and Bioinformatics</em>, 2026</div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-title">Evidence for the Role of Transcription Factors in the Co-Transcriptional Regulation of Intron Retention</div>
+      <div class="pub-venue">Ullah, F., <strong>Jabeen, S.</strong>, Salton, M., Reddy, A.S. &amp; Ben-Hur, A. — <em>Genome Biology</em>, 2023</div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-title">A Deep Multimodal System for Provenance Filtering with Universal Forgery Detection and Localization</div>
+      <div class="pub-venue"><strong>Jabeen, S.</strong>, Khan, U.G., Iqbal, R. et al. — <em>Multimedia Tools and Applications</em>, 2021</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-left">
+    <h3>Let's connect</h3>
+    <p>Reach me at <a href="/cdn-cgi/l/email-protection#6615070f1407480c07040303082605090a09151207120348030213"><span class="__cf_email__" data-cfemail="a4d7c5cdd6c58acec5c6c1c1cae4c7cbc8cbd7d0c5d0c18ac1c0d1">[email&#160;protected]</span></a></p>
+  </div>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/sairajab" target="_blank">LinkedIn</a>
+    <a href="#" target="_blank">Google Scholar</a>
+    <a href="#" target="_blank">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal with fallback
+  try {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } catch (e) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+
+  // Fallback: reveal everything after 1.5s in case observer didn't fire
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+  }, 1500);
+</script>
+
+</body>
+</html>
