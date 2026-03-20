@@ -10,8 +10,8 @@
 
   :root {
     --bg: #fafaf8;
-    --fg: #1a1a18;
-    --muted: #8a8a82;
+    --fg: #111110;
+    --muted: #5a5a54;
     --accent: #2d2d2a;
     --border: #e4e4de;
     --card-bg: #ffffff;
@@ -204,7 +204,7 @@ section {
   section { padding: 100px 48px; }
 
   .section-label {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--muted);
@@ -232,7 +232,7 @@ section {
 
   .about-text h2 {
     font-family: var(--serif);
-    font-size: 36px;
+    font-size: 42px;
     font-weight: 400;
     letter-spacing: -1px;
     margin-bottom: 24px;
@@ -258,7 +258,7 @@ section {
   .detail-item:first-child { border-top: 1px solid var(--border); }
 
   .detail-label {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--muted);
@@ -285,7 +285,7 @@ section {
   .exp-item:first-child { border-top: 1px solid var(--border); }
 
   .exp-date {
-    font-size: 12px;
+    font-size: 15px;
     color: var(--muted);
     letter-spacing: 0.5px;
     padding-top: 4px;
@@ -293,13 +293,13 @@ section {
 
   .exp-role {
     font-family: var(--serif);
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 400;
     margin-bottom: 4px;
   }
 
   .exp-company {
-    font-size: 12px;
+    font-size: 15px;
     color: var(--muted);
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -307,7 +307,7 @@ section {
   }
 
   .exp-desc {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
     line-height: 1.7;
   }
@@ -360,7 +360,7 @@ section {
 
   .project-name {
     font-family: var(--serif);
-    font-size: 26px;
+    font-size: 30px;
     font-weight: 400;
     letter-spacing: -0.5px;
     margin-bottom: 12px;
@@ -403,7 +403,7 @@ section {
 
   .pub-title {
     font-family: var(--serif);
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 400;
     margin-bottom: 8px;
     line-height: 1.35;
@@ -430,7 +430,7 @@ section {
 
   .footer-left h3 {
     font-family: var(--serif);
-    font-size: 32px;
+    font-size: 38px;
     font-weight: 400;
     letter-spacing: -0.5px;
     margin-bottom: 8px;
@@ -604,14 +604,16 @@ section {
       <div>
         <div class="exp-role">Machine Learning Intern</div>
         <div class="exp-company">GT Molecular</div>
-        <div class="exp-desc">Developed a CNN-based sequence alignment algorithm improving viral genome analysis accuracy, enabling reliable primer design for SARS-CoV-2 PCR testing.</div>
+        <div class="exp-desc">Developed a CNN-based sequence alignment algorithm improving viral genome prediction accuracy, enabling reliable primer design for SARS-CoV-2 PCR testing.</div>
       </div>
     </div>
     <div class="exp-item reveal">
       <div class="exp-date">Aug 2016 – Dec 2020</div>
       <div>
         <div class="exp-role">ML Researcher</div>
-        <div class="exp-company">Al-Khwarizmi Institute of Computer Sciences</div>
+        <div class="exp-company">Al-Khwarizmi Institute of Computer Sciences, Pakistan</div>
+        <div class="exp-desc">Architected real-time computer vision pipelines for 5+ enterprise clients. Owned the full ML lifecycle from dataset curation to production monitoring, resulting in 6+ publications and 5+ deployments.</div>
+      </div>
         <div class="exp-desc">Architected real-time computer vision pipelines for 5+ enterprise clients. Owned the full ML lifecycle from dataset curation to production monitoring, resulting in 6+ publications and 5+ deployments.</div>
       </div>
     </div>
@@ -620,7 +622,9 @@ section {
 
 <section id="projects">
   <div class="section-label reveal">Research Projects</div>
-  <div class="projects-grid">
+
+  <h3 class="project-direction reveal" style="font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--muted); margin-bottom: 24px; letter-spacing: -0.5px;">Bioinformatics &amp; Genomics</h3>
+  <div class="projects-grid" style="margin-bottom: 64px;">
 
     <div class="project-card reveal">
       <div class="project-number">01</div>
@@ -655,16 +659,55 @@ section {
       </div>
     </div>
 
+  </div>
+
+  <h3 class="project-direction reveal" style="font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--muted); margin-bottom: 24px; letter-spacing: -0.5px;">Computer Vision &amp; Applied ML</h3>
+  <div class="projects-grid">
+
     <div class="project-card reveal">
       <div class="project-number">04</div>
-      <h3 class="project-name">Real-Time Video Surveillance Captioning</h3>
-      <p class="project-desc">Built a surveillance system that generates natural-language descriptions of live video events, integrating CNN feature extraction with sequence-to-sequence models for automated monitoring.</p>
+      <h3 class="project-name">Anomalous Activity Detection in Retail Spaces</h3>
+      <p class="project-desc">Built a region-based CNN pipeline with C3D temporal modeling to detect anomalous activities in shopping mall surveillance feeds, enabling real-time automated threat identification.</p>
       <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Django</span>
-        <span class="tag">Seq2Seq</span>
+        <span class="tag">R-CNN</span>
+        <span class="tag">C3D</span>
+        <span class="tag">Surveillance</span>
       </div>
     </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">05</div>
+      <h3 class="project-name">Image Super-Resolution with GANs</h3>
+      <p class="project-desc">Designed a GAN-based model that enhances image resolution up to 4x, achieving accuracy comparable to state-of-the-art methods for improving low-quality surveillance and sensor imagery.</p>
+      <div class="project-tags">
+        <span class="tag">GANs</span>
+        <span class="tag">Python</span>
+        <span class="tag">Deep Learning</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">06</div>
+      <h3 class="project-name">Video Summarization &amp; Retrieval</h3>
+      <p class="project-desc">Built a CNN-LSTM system for key frame extraction and video summarization, with a retrieval engine supporting queries across face, emotion, gender, age, scene, and object attributes.</p>
+      <div class="project-tags">
+        <span class="tag">YOLO</span>
+        <span class="tag">LSTM</span>
+        <span class="tag">Retrieval</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+  <div class="project-number">07</div>
+  <div style="margin-bottom: 20px; border-radius: 4px; overflow: hidden; aspect-ratio: 16/9;">
+    <iframe width="100%" height="100%" 
+      src="https://www.youtube.com/watch?v=7g8NJcyzbQc" 
+      frameborder="0" allowfullscreen>
+    </iframe>
+  </div>
+  <h3 class="project-name">Anomalous Activity Detection</h3>
+  <p class="project-desc">...</p>
+  ...
+</div>
 
   </div>
 </section>
@@ -672,18 +715,42 @@ section {
 <section id="publications">
   <div class="section-label reveal">Selected Publications</div>
   <div class="pub-list">
+
     <div class="pub-item reveal">
       <div class="pub-title">A Comprehensive Evaluation of Self Attention for Detecting Feature Interactions</div>
       <div class="pub-venue"><strong>Jabeen, S.</strong> &amp; Ben-Hur, A. — <em>NAR Genomics and Bioinformatics</em>, 2026</div>
     </div>
+
     <div class="pub-item reveal">
       <div class="pub-title">Evidence for the Role of Transcription Factors in the Co-Transcriptional Regulation of Intron Retention</div>
       <div class="pub-venue">Ullah, F., <strong>Jabeen, S.</strong>, Salton, M., Reddy, A.S. &amp; Ben-Hur, A. — <em>Genome Biology</em>, 2023</div>
     </div>
+
     <div class="pub-item reveal">
       <div class="pub-title">A Deep Multimodal System for Provenance Filtering with Universal Forgery Detection and Localization</div>
       <div class="pub-venue"><strong>Jabeen, S.</strong>, Khan, U.G., Iqbal, R. et al. — <em>Multimedia Tools and Applications</em>, 2021</div>
     </div>
+
+    <div class="pub-item reveal">
+      <div class="pub-title">Blockchain Enabled Deep Semantic Video Summarization for IoT Devices</div>
+      <div class="pub-venue">Khan, G., <strong>Jabeen, S.</strong>, Khan, Z., Khan, M.U.G. &amp; Iqbal, R. — <em>Computers &amp; Electrical Engineering</em></div>
+    </div>
+
+    <div class="pub-item reveal">
+      <div class="pub-title">Video Retrieval System Using Parallel Multi-Class Recurrent Neural Network Based on Video Description</div>
+      <div class="pub-venue"><strong>Jabeen, S.</strong>, Khan, G., Naveed, H., Khan, Z. &amp; Khan, M.U.G. — <em>IEEE ICET</em>, 2018</div>
+    </div>
+
+    <div class="pub-item reveal">
+      <div class="pub-title">Scene Recognition of Surveillance Data Using Deep Features and Supervised Classifiers</div>
+      <div class="pub-venue"><strong>Jabeen, S.</strong>, Saleem, S., Azam, A. &amp; Khan, U.G. — <em>IEEE ICACS</em>, 2019</div>
+    </div>
+
+    <div class="pub-item reveal">
+      <div class="pub-title">Weather Classification on Roads for Driver Assistance Using Deep Transferred Features</div>
+      <div class="pub-venue"><strong>Jabeen, S.</strong>, Malkana, A.G., Farooq, A. &amp; Khan, M.U.G. — <em>IEEE FIT</em>, 2019</div>
+    </div>
+
   </div>
 </section>
 
